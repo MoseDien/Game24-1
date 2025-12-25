@@ -13,6 +13,25 @@ enum UserFeedback {
     case failed
 }
 
+// 成绩等级
+enum PerformanceRating {
+    case excellent  // 优秀：时间<2分钟，答对>5题
+    case good       // 良好：答对>=4题
+    case keepTrying // 加油：答对<4题
+}
+
+// 游戏状态
+enum GameState {
+    case notStarted  // 未开始
+    case playing     // 进行中
+}
+
+// 题目记录
+struct QuestionRecord {
+    let time: TimeInterval
+    let success: Bool
+}
+
 class GameModel: ObservableObject {
     @Published var numbers: [Int] = []
     @Published var solutions: [String] = []
@@ -20,6 +39,16 @@ class GameModel: ObservableObject {
     @Published var elapsedTime: TimeInterval = 0
     @Published var showSolution: Bool = false
     @Published var userFeedback: UserFeedback = .none
+
+    // 题目组相关
+    @Published var currentQuestionIndex: Int = 1
+    @Published var totalGroupTime: TimeInterval = 0
+    @Published var correctCount: Int = 0
+    @Published var showCompletionAlert: Bool = false
+    @Published var currentPerformance: PerformanceRating = .keepTrying
+    @Published var gameState: GameState = .notStarted
+    private let questionsPerGroup = 8
+    private var questionRecords: [QuestionRecord] = []
 
     private var timer: Timer?
     private var startTime: Date?
@@ -38,6 +67,63 @@ class GameModel: ObservableObject {
         } while !hasSolution
 
         startTimer()
+    }
+
+    // 下一题
+    func nextQuestion() {
+        // 记录当前题目
+        let record = QuestionRecord(time: elapsedTime, success: userFeedback == .success)
+        questionRecords.append(record)
+        totalGroupTime += elapsedTime
+        if userFeedback == .success {
+            correctCount += 1
+        }
+
+        // 检查是否完成一组
+        if currentQuestionIndex >= questionsPerGroup {
+            // 评估成绩
+            currentPerformance = evaluatePerformance()
+
+            // 显示完成弹窗
+            showCompletionAlert = true
+        } else {
+            currentQuestionIndex += 1
+            generateNewNumbers()
+        }
+    }
+
+    // 评估成绩
+    private func evaluatePerformance() -> PerformanceRating {
+        let timeInMinutes = totalGroupTime / 60.0
+
+        // 优秀：时间<2分钟 且 答对>5题
+        if timeInMinutes < 2.0 && correctCount > 5 {
+            return .excellent
+        }
+        // 良好：答对>=4题
+        else if correctCount >= 4 {
+            return .good
+        }
+        // 加油：答对<4题
+        else {
+            return .keepTrying
+        }
+    }
+
+    // 重置并开始新的一组
+    func resetAndStartNewGroup() {
+        currentQuestionIndex = 1
+        correctCount = 0
+        totalGroupTime = 0
+        questionRecords = []
+        showCompletionAlert = false
+        generateNewNumbers()
+    }
+
+    // 开始游戏
+    func startGame() {
+        gameState = .playing
+        generateNewNumbers()
     }
 
     // 设置用户反馈
@@ -134,6 +220,18 @@ class GameModel: ObservableObject {
         let seconds = Int(elapsedTime) % 60
         let milliseconds = Int((elapsedTime.truncatingRemainder(dividingBy: 1)) * 100)
         return String(format: "%02d:%02d.%02d", minutes, seconds, milliseconds)
+    }
+
+    // 获取格式化的总时间字符串
+    var formattedTotalTime: String {
+        let minutes = Int(totalGroupTime) / 60
+        let seconds = Int(totalGroupTime) % 60
+        return String(format: "%02d:%02d", minutes, seconds)
+    }
+
+    // 获取进度文本
+    var progressText: String {
+        return "第 \(currentQuestionIndex)/\(questionsPerGroup) 题"
     }
 
     deinit {

@@ -4,22 +4,85 @@ struct ContentView: View {
     @StateObject private var gameModel = GameModel()
 
     var body: some View {
-        VStack(spacing: 40) {
-            // 顶部：显示4个数字
-            VStack(spacing: 20) {
-                Text("24点挑战")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
+        Group {
+            if gameModel.gameState == .notStarted {
+                // 显示开始页面
+                StartView {
+                    withAnimation {
+                        gameModel.startGame()
+                    }
+                }
+            } else {
+                // 显示游戏界面
+                GameView(gameModel: gameModel)
+            }
+        }
+    }
+}
 
-                HStack(spacing: 20) {
-                    ForEach(0..<4, id: \.self) { index in
-                        if index < gameModel.numbers.count {
-                            NumberCard(number: gameModel.numbers[index])
-                        }
+// 游戏主界面
+struct GameView: View {
+    @ObservedObject var gameModel: GameModel
+
+    var body: some View {
+        VStack(spacing: 30) {
+            // 顶部标题
+            Text("24点挑战")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .padding(.top, 50)
+
+            // 进度信息栏
+            HStack(spacing: 0) {
+                // 左边：题目进度
+                HStack(spacing: 6) {
+                    Image(systemName: "number.circle.fill")
+                        .font(.system(size: 16))
+                        .foregroundColor(.blue)
+                    Text(gameModel.progressText)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.primary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                // 中间：总时间
+                HStack(spacing: 6) {
+                    Image(systemName: "clock.fill")
+                        .font(.system(size: 16))
+                        .foregroundColor(.orange)
+                    Text(gameModel.formattedTotalTime)
+                        .font(.system(size: 15, weight: .semibold, design: .monospaced))
+                        .foregroundColor(.primary)
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+
+                // 右边：答对数量
+                HStack(spacing: 6) {
+                    Text("✓ \(gameModel.correctCount)")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(.green)
+                    Text("/ 8")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            .padding(.horizontal, 25)
+            .padding(.vertical, 12)
+            .background(
+                RoundedRectangle(cornerRadius: 15)
+                    .fill(Color(.systemGray6))
+            )
+            .padding(.horizontal, 20)
+
+            // 显示4个数字
+            HStack(spacing: 20) {
+                ForEach(0..<4, id: \.self) { index in
+                    if index < gameModel.numbers.count {
+                        NumberCard(number: gameModel.numbers[index])
                     }
                 }
             }
-            .padding(.top, 60)
 
             Spacer()
 
@@ -145,7 +208,7 @@ struct ContentView: View {
                 // 下一题按钮
                 Button(action: {
                     withAnimation {
-                        gameModel.generateNewNumbers()
+                        gameModel.nextQuestion()
                     }
                 }) {
                     Text("下一题")
@@ -160,9 +223,44 @@ struct ContentView: View {
             }
             .padding(.bottom, 60)
         }
-        .onAppear {
-            gameModel.generateNewNumbers()
-        }
+        .overlay(
+            Group {
+                if gameModel.showCompletionAlert {
+                    if gameModel.currentPerformance == .excellent {
+                        // Confetti 效果 + 弹窗
+                        ZStack {
+                            // 弹窗在底层
+                            CompletionAlertView(
+                                performance: gameModel.currentPerformance,
+                                correctCount: gameModel.correctCount,
+                                totalTime: gameModel.totalGroupTime
+                            ) {
+                                withAnimation {
+                                    gameModel.resetAndStartNewGroup()
+                                }
+                            }
+                            .zIndex(0)
+
+                            // Confetti 在上层
+                            ConfettiView()
+                                .zIndex(1)
+                                .allowsHitTesting(false)
+                        }
+                    } else {
+                        // 只显示弹窗
+                        CompletionAlertView(
+                            performance: gameModel.currentPerformance,
+                            correctCount: gameModel.correctCount,
+                            totalTime: gameModel.totalGroupTime
+                        ) {
+                            withAnimation {
+                                gameModel.resetAndStartNewGroup()
+                            }
+                        }
+                    }
+                }
+            }
+        )
     }
 }
 

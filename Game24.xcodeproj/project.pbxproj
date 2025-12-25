@@ -10,6 +10,9 @@
 		A1000001001000001000001 /* Game24App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002001000001000002 /* Game24App.swift */; };
 		A1000003001000001000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000004001000001000004 /* ContentView.swift */; };
 		A1000005001000001000005 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000006001000001000006 /* GameModel.swift */; };
+		A100001A001000000100001A /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B001000000100001B /* ConfettiView.swift */; };
+		A100001C001000000100001C /* CompletionAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D001000000100001D /* CompletionAlertView.swift */; };
+		A100001E001000000100001E /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F001000000100001F /* StartView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -18,6 +21,9 @@
 		A1000004001000001000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A1000006001000001000006 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
 		A1000008001000001000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A100001B001000000100001B /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		A100001D001000000100001D /* CompletionAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionAlertView.swift; sourceTree = "<group>"; };
+		A100001F001000000100001F /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,6 +51,9 @@
 				A1000002001000001000002 /* Game24App.swift */,
 				A1000004001000001000004 /* ContentView.swift */,
 				A1000006001000001000006 /* GameModel.swift */,
+				A100001B001000000100001B /* ConfettiView.swift */,
+				A100001D001000000100001D /* CompletionAlertView.swift */,
+				A100001F001000000100001F /* StartView.swift */,
 				A1000008001000001000008 /* Info.plist */,
 			);
 			path = Game24;
@@ -129,6 +138,9 @@
 				A1000001001000001000001 /* Game24App.swift in Sources */,
 				A1000003001000001000003 /* ContentView.swift in Sources */,
 				A1000005001000001000005 /* GameModel.swift in Sources */,
+				A100001A001000000100001A /* ConfettiView.swift in Sources */,
+				A100001C001000000100001C /* CompletionAlertView.swift in Sources */,
+				A100001E001000000100001E /* StartView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
