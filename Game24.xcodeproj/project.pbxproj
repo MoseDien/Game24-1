@@ -3,10 +3,15 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		61189E7C2EFD76D700553D52 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7A2EFD76D700553D52 /* LanguageManager.swift */; };
+		61189E7D2EFD76D700553D52 /* LanguageSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */; };
+		61189E7F2EFD76FC00553D52 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7E2EFD76FC00553D52 /* L10n.swift */; };
+		61189E832EFD782A00553D52 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 61189E812EFD782A00553D52 /* Localizable.strings */; };
+		61189E872EFD783300553D52 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 61189E852EFD783300553D52 /* Localizable.strings */; };
 		A1000001001000001000001 /* Game24App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002001000001000002 /* Game24App.swift */; };
 		A1000003001000001000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000004001000001000004 /* ContentView.swift */; };
 		A1000005001000001000005 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000006001000001000006 /* GameModel.swift */; };
@@ -17,10 +22,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1000007001000001000007 /* Game24.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Game24.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		61189E7A2EFD76D700553D52 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelectorView.swift; sourceTree = "<group>"; };
+		61189E7E2EFD76FC00553D52 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		61189E802EFD782A00553D52 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = Localizable.strings; sourceTree = "<group>"; };
+		61189E842EFD783300553D52 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localizable.strings; sourceTree = "<group>"; };
 		A1000002001000001000002 /* Game24App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game24App.swift; sourceTree = "<group>"; };
 		A1000004001000001000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A1000006001000001000006 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
+		A1000007001000001000007 /* Game24.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Game24.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000008001000001000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A100001B001000000100001B /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		A100001D001000000100001D /* CompletionAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionAlertView.swift; sourceTree = "<group>"; };
@@ -39,7 +49,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A100000A001000000100000A /* Game24 */ = {
+		61189E822EFD782A00553D52 /* zh-Hans.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				61189E812EFD782A00553D52 /* Localizable.strings */,
+			);
+			path = "zh-Hans.lproj";
+			sourceTree = "<group>";
+		};
+		61189E862EFD783300553D52 /* en.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				61189E852EFD783300553D52 /* Localizable.strings */,
+			);
+			path = en.lproj;
+			sourceTree = "<group>";
+		};
+		A100000A001000000100000A = {
 			isa = PBXGroup;
 			children = (
 				A100000B001000000100000B /* Game24 */,
@@ -54,7 +80,12 @@
 				A1000004001000001000004 /* ContentView.swift */,
 				A1000006001000001000006 /* GameModel.swift */,
 				A100001B001000000100001B /* ConfettiView.swift */,
+				61189E7A2EFD76D700553D52 /* LanguageManager.swift */,
+				61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */,
 				A100001D001000000100001D /* CompletionAlertView.swift */,
+				61189E822EFD782A00553D52 /* zh-Hans.lproj */,
+				61189E862EFD783300553D52 /* en.lproj */,
+				61189E7E2EFD76FC00553D52 /* L10n.swift */,
 				A100001F001000000100001F /* StartView.swift */,
 				A1000021001000001000021 /* SummaryView.swift */,
 				A1000008001000001000008 /* Info.plist */,
@@ -112,8 +143,9 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
-			mainGroup = A100000A001000000100000A /* Game24 */;
+			mainGroup = A100000A001000000100000A;
 			productRefGroup = A100000C001000000100000C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -128,6 +160,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				61189E832EFD782A00553D52 /* Localizable.strings in Resources */,
+				61189E872EFD783300553D52 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,6 +176,9 @@
 				A1000003001000001000003 /* ContentView.swift in Sources */,
 				A1000005001000001000005 /* GameModel.swift in Sources */,
 				A100001A001000000100001A /* ConfettiView.swift in Sources */,
+				61189E7F2EFD76FC00553D52 /* L10n.swift in Sources */,
+				61189E7C2EFD76D700553D52 /* LanguageManager.swift in Sources */,
+				61189E7D2EFD76D700553D52 /* LanguageSelectorView.swift in Sources */,
 				A100001C001000000100001C /* CompletionAlertView.swift in Sources */,
 				A100001E001000000100001E /* StartView.swift in Sources */,
 				A1000020001000001000020 /* SummaryView.swift in Sources */,
@@ -149,6 +186,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		61189E812EFD782A00553D52 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				61189E802EFD782A00553D52 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		61189E852EFD783300553D52 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				61189E842EFD783300553D52 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		A1000014001000001000014 /* Debug */ = {

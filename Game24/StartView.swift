@@ -31,11 +31,11 @@ struct StartView: View {
                 }
 
                 VStack(spacing: 15) {
-                    Text("24点挑战")
+                    Text(L10n.appTitle)
                         .font(.system(size: 36, weight: .bold))
                         .foregroundColor(.primary)
 
-                    Text("脑力训练")
+                    Text(L10n.appSubtitle)
                         .font(.system(size: 20, weight: .medium))
                         .foregroundColor(.secondary)
                 }
@@ -48,20 +48,20 @@ struct StartView: View {
                 VStack(spacing: 20) {
                     InfoRow(
                         icon: "list.number",
-                        title: "8道题目",
-                        description: "完成一组8道24点题目"
+                        title: L10n.eightQuestions,
+                        description: L10n.eightQuestionsDesc
                     )
 
                     InfoRow(
                         icon: "clock.fill",
-                        title: "计时挑战",
-                        description: "记录每道题的用时"
+                        title: L10n.timedChallenge,
+                        description: L10n.timedChallengeDesc
                     )
 
                     InfoRow(
                         icon: "trophy.fill",
-                        title: "成绩评估",
-                        description: "完成后显示你的表现"
+                        title: L10n.performanceRating,
+                        description: L10n.performanceRatingDesc
                     )
                 }
                 .padding(.vertical, 20)
@@ -72,7 +72,7 @@ struct StartView: View {
                         .font(.system(size: 16))
                         .foregroundColor(.yellow)
 
-                    Text("使用加减乘除让4个数字等于24")
+                    Text(L10n.hint)
                         .font(.system(size: 15, weight: .medium))
                         .foregroundColor(.secondary)
                 }
@@ -93,7 +93,7 @@ struct StartView: View {
                     Image(systemName: "play.fill")
                         .font(.system(size: 20, weight: .semibold))
 
-                    Text("开始挑战")
+                    Text(L10n.startButton)
                         .font(.system(size: 22, weight: .bold))
                 }
                 .foregroundColor(.white)

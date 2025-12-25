@@ -12,7 +12,7 @@ struct SummaryView: View {
                 VStack(spacing: 25) {
                     // 顶部标题
                     VStack(spacing: 15) {
-                        Text("练习总结")
+                        Text(L10n.summaryTitle)
                             .font(.system(size: 32, weight: .bold))
                             .foregroundColor(.primary)
 
@@ -20,21 +20,21 @@ struct SummaryView: View {
                         HStack(spacing: 40) {
                             StatItem(
                                 icon: "checkmark.circle.fill",
-                                title: "答对",
+                                title: L10n.correct,
                                 value: "\(gameModel.correctCount)",
                                 color: .green
                             )
 
                             StatItem(
                                 icon: "clock.fill",
-                                title: "总用时",
+                                title: L10n.totalTime,
                                 value: gameModel.formattedTotalTime,
                                 color: .orange
                             )
 
                             StatItem(
                                 icon: "speedometer",
-                                title: "平均",
+                                title: L10n.average,
                                 value: String(format: "%.0f", gameModel.totalGroupTime / Double(gameModel.questionRecords.count)),
                                 color: .blue
                             )
@@ -93,7 +93,7 @@ struct SummaryView: View {
                         gameModel.resetAndStartNewGroup()
                     }
                 }) {
-                    Text("再来一组")
+                    Text(L10n.playAgain)
                         .font(.system(size: 20, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -186,7 +186,7 @@ struct QuestionSummaryCard: View {
                             .font(.system(size: 16))
                             .foregroundColor(record.success ? .green : .red)
 
-                        Text(record.success ? "成功" : "放弃")
+                        Text(record.success ? L10n.success : L10n.giveUp)
                             .font(.system(size: 15, weight: .medium))
                             .foregroundColor(record.success ? .green : .red)
                     }
@@ -240,7 +240,7 @@ struct AnswerModal: View {
             VStack(spacing: 20) {
                 // 标题
                 HStack {
-                    Text("题目 \(index)")
+                    Text(L10n.question(index))
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(.primary)
 
@@ -281,7 +281,7 @@ struct AnswerModal: View {
 
                 // 答案
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("参考答案")
+                    Text(L10n.referenceSolutions)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.secondary)
 
@@ -317,7 +317,7 @@ struct AnswerModal: View {
                             .font(.system(size: 18))
                             .foregroundColor(record.success ? .green : .red)
 
-                        Text(record.success ? "成功" : "放弃")
+                        Text(record.success ? L10n.success : L10n.giveUp)
                             .font(.system(size: 16, weight: .medium))
                             .foregroundColor(record.success ? .green : .red)
                     }

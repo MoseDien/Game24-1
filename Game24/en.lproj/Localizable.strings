@@ -1,0 +1,41 @@
+/*
+  Localizable.strings (English)
+  Game24
+*/
+
+/* App */
+"app.title" = "24 Point Challenge";
+"app.subtitle" = "Brain Training";
+
+/* Start Screen */
+"start.eightQuestions" = "8 Questions";
+"start.eightQuestionsDesc" = "Complete 8 problems of 24 points";
+"start.timedChallenge" = "Timed Challenge";
+"start.timedChallengeDesc" = "Track time for each problem";
+"start.performanceRating" = "Performance Rating";
+"start.performanceRatingDesc" = "See your results after completion";
+"start.hint" = "Use + - × ÷ to make 4 numbers equal 24";
+"start.button" = "Start Challenge";
+
+/* Game Screen */
+"game.time" = "Time";
+"game.done" = "DONE";
+"game.next" = "Next";
+"game.progress" = "Question %d/%d";
+
+/* Summary Screen */
+"summary.title" = "Summary";
+"summary.correct" = "Correct";
+"summary.totalTime" = "Total Time";
+"summary.average" = "Average";
+"summary.success" = "Success";
+"summary.giveUp" = "Give Up";
+"summary.playAgain" = "Play Again";
+"summary.question" = "Question %d";
+"summary.reference" = "Reference Solutions";
+
+/* Performance Ratings */
+"rating.excellent" = "Excellent";
+"rating.good" = "Good";
+"rating.pass" = "Pass";
+"rating.keepTrying" = "Keep Trying";

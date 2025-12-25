@@ -1,0 +1,41 @@
+/*
+  Localizable.strings (Chinese Simplified)
+  Game24
+*/
+
+/* App */
+"app.title" = "24点挑战";
+"app.subtitle" = "脑力训练";
+
+/* Start Screen */
+"start.eightQuestions" = "8道题目";
+"start.eightQuestionsDesc" = "完成一组8道24点题目";
+"start.timedChallenge" = "计时挑战";
+"start.timedChallengeDesc" = "记录每道题的用时";
+"start.performanceRating" = "成绩评估";
+"start.performanceRatingDesc" = "完成后显示你的表现";
+"start.hint" = "使用加减乘除让4个数字等于24";
+"start.button" = "开始挑战";
+
+/* Game Screen */
+"game.time" = "用时";
+"game.done" = "完成";
+"game.next" = "下一题";
+"game.progress" = "第 %d/%d 题";
+
+/* Summary Screen */
+"summary.title" = "练习总结";
+"summary.correct" = "答对";
+"summary.totalTime" = "总用时";
+"summary.average" = "平均";
+"summary.success" = "成功";
+"summary.giveUp" = "放弃";
+"summary.playAgain" = "再来一组";
+"summary.question" = "题目 %d";
+"summary.reference" = "参考答案";
+
+/* Performance Ratings */
+"rating.excellent" = "优秀";
+"rating.good" = "良好";
+"rating.pass" = "及格";
+"rating.keepTrying" = "加油";

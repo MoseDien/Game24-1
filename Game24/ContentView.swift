@@ -30,7 +30,7 @@ struct GameView: View {
     var body: some View {
         VStack(spacing: 30) {
             // 顶部标题
-            Text("24点挑战")
+            Text(L10n.appTitle)
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .padding(.top, 50)
@@ -42,7 +42,7 @@ struct GameView: View {
                     Image(systemName: "number.circle.fill")
                         .font(.system(size: 16))
                         .foregroundColor(.blue)
-                    Text(gameModel.progressText)
+                    Text(L10n.progress(gameModel.currentQuestionIndex, 8))
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.primary)
                 }
@@ -91,7 +91,7 @@ struct GameView: View {
 
             // 中间：计时器
             VStack(spacing: 10) {
-                Text("用时")
+                Text(L10n.time)
                     .font(.headline)
                     .foregroundColor(.secondary)
 
@@ -110,7 +110,7 @@ struct GameView: View {
                         gameModel.markAsSuccess()
                     }
                 }) {
-                    Text("DONE")
+                    Text(L10n.done)
                         .font(.headline)
                         .foregroundColor(.white)
                         .frame(width: 140, height: 50)
@@ -126,7 +126,7 @@ struct GameView: View {
                         gameModel.nextQuestion()
                     }
                 }) {
-                    Text("下一题")
+                    Text(L10n.next)
                         .font(.headline)
                         .foregroundColor(.white)
                         .frame(width: 140, height: 50)
