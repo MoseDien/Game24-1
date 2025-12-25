@@ -13,6 +13,7 @@
 		A100001A001000000100001A /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B001000000100001B /* ConfettiView.swift */; };
 		A100001C001000000100001C /* CompletionAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D001000000100001D /* CompletionAlertView.swift */; };
 		A100001E001000000100001E /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F001000000100001F /* StartView.swift */; };
+		A1000020001000001000020 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000021001000001000021 /* SummaryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +25,7 @@
 		A100001B001000000100001B /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		A100001D001000000100001D /* CompletionAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionAlertView.swift; sourceTree = "<group>"; };
 		A100001F001000000100001F /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
+		A1000021001000001000021 /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,6 +56,7 @@
 				A100001B001000000100001B /* ConfettiView.swift */,
 				A100001D001000000100001D /* CompletionAlertView.swift */,
 				A100001F001000000100001F /* StartView.swift */,
+				A1000021001000001000021 /* SummaryView.swift */,
 				A1000008001000001000008 /* Info.plist */,
 			);
 			path = Game24;
@@ -141,6 +144,7 @@
 				A100001A001000000100001A /* ConfettiView.swift in Sources */,
 				A100001C001000000100001C /* CompletionAlertView.swift in Sources */,
 				A100001E001000000100001E /* StartView.swift in Sources */,
+				A1000020001000001000020 /* SummaryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

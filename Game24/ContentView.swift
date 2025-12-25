@@ -12,9 +12,12 @@ struct ContentView: View {
                         gameModel.startGame()
                     }
                 }
-            } else {
+            } else if gameModel.gameState == .playing {
                 // 显示游戏界面
                 GameView(gameModel: gameModel)
+            } else if gameModel.gameState == .summary {
+                // 显示总结页面
+                SummaryView(gameModel: gameModel)
             }
         }
     }
@@ -99,99 +102,13 @@ struct GameView: View {
 
             Spacer()
 
-            // 答案显示区域
-            if gameModel.showSolution {
-                HStack(spacing: 20) {
-                    // 左侧：参考答案列表
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("参考答案")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(.secondary)
-
-                        if !gameModel.solutions.isEmpty {
-                            VStack(alignment: .leading, spacing: 8) {
-                                ForEach(Array(gameModel.solutions.enumerated()), id: \.offset) { index, solution in
-                                    HStack(spacing: 8) {
-                                        Text("\(index + 1).")
-                                            .font(.system(size: 14, weight: .medium))
-                                            .foregroundColor(.secondary)
-                                            .frame(width: 25, alignment: .trailing)
-
-                                        Text(solution)
-                                            .font(.system(size: 18, weight: .medium, design: .rounded))
-                                            .foregroundColor(.primary)
-                                            .lineLimit(nil)
-                                            .multilineTextAlignment(.leading)
-                                    }
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 10)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .fill(
-                                                LinearGradient(
-                                                    gradient: Gradient(colors: [
-                                                        Color.green.opacity(0.15),
-                                                        Color.green.opacity(0.08)
-                                                    ]),
-                                                    startPoint: .topLeading,
-                                                    endPoint: .bottomTrailing
-                                                )
-                                            )
-                                            .shadow(color: Color.green.opacity(0.2), radius: 2, x: 0, y: 1)
-                                    )
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .stroke(Color.green.opacity(0.3), lineWidth: 1)
-                                    )
-                                }
-                            }
-                        } else {
-                            Text("无答案")
-                                .font(.system(size: 18, weight: .medium))
-                                .foregroundColor(.red)
-                                .padding(.horizontal, 20)
-                                .padding(.vertical, 12)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .fill(Color.red.opacity(0.1))
-                                )
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .stroke(Color.red.opacity(0.3), lineWidth: 1)
-                                )
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                    // 右侧：拇指按钮（垂直排列）
-                    VStack(spacing: 12) {
-                        ThumbButton(
-                            icon: "hand.thumbsup.fill",
-                            color: gameModel.userFeedback == .success ? Color.green : Color.gray.opacity(0.3),
-                            isSelected: gameModel.userFeedback == .success
-                        ) {
-                            gameModel.setFeedback(.success)
-                        }
-
-                        ThumbButton(
-                            icon: "hand.thumbsdown.fill",
-                            color: gameModel.userFeedback == .failed ? Color.red : Color.gray.opacity(0.3),
-                            isSelected: gameModel.userFeedback == .failed
-                        ) {
-                            gameModel.setFeedback(.failed)
-                        }
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 20)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
-            }
-
             // 底部：两个按钮
             HStack(spacing: 30) {
-                // DONE按钮
+                // DONE按钮 - 成功完成
                 Button(action: {
-                    gameModel.revealAnswer()
+                    withAnimation {
+                        gameModel.markAsSuccess()
+                    }
                 }) {
                     Text("DONE")
                         .font(.headline)
@@ -199,13 +116,11 @@ struct GameView: View {
                         .frame(width: 140, height: 50)
                         .background(
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(Color.blue)
+                                .fill(Color.green)
                         )
                 }
-                .disabled(gameModel.showSolution)
-                .opacity(gameModel.showSolution ? 0.5 : 1.0)
 
-                // 下一题按钮
+                // 下一题按钮 - 放弃
                 Button(action: {
                     withAnimation {
                         gameModel.nextQuestion()
@@ -217,50 +132,12 @@ struct GameView: View {
                         .frame(width: 140, height: 50)
                         .background(
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(Color.green)
+                                .fill(Color.gray)
                         )
                 }
             }
             .padding(.bottom, 60)
         }
-        .overlay(
-            Group {
-                if gameModel.showCompletionAlert {
-                    if gameModel.currentPerformance == .excellent {
-                        // Confetti 效果 + 弹窗
-                        ZStack {
-                            // 弹窗在底层
-                            CompletionAlertView(
-                                performance: gameModel.currentPerformance,
-                                correctCount: gameModel.correctCount,
-                                totalTime: gameModel.totalGroupTime
-                            ) {
-                                withAnimation {
-                                    gameModel.resetAndStartNewGroup()
-                                }
-                            }
-                            .zIndex(0)
-
-                            // Confetti 在上层
-                            ConfettiView()
-                                .zIndex(1)
-                                .allowsHitTesting(false)
-                        }
-                    } else {
-                        // 只显示弹窗
-                        CompletionAlertView(
-                            performance: gameModel.currentPerformance,
-                            correctCount: gameModel.correctCount,
-                            totalTime: gameModel.totalGroupTime
-                        ) {
-                            withAnimation {
-                                gameModel.resetAndStartNewGroup()
-                            }
-                        }
-                    }
-                }
-            }
-        )
     }
 }
 

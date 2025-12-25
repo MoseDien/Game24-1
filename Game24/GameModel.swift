@@ -24,12 +24,15 @@ enum PerformanceRating {
 enum GameState {
     case notStarted  // 未开始
     case playing     // 进行中
+    case summary     // 总结页面
 }
 
 // 题目记录
 struct QuestionRecord {
+    let numbers: [Int]
     let time: TimeInterval
     let success: Bool
+    let solutions: [String]
 }
 
 class GameModel: ObservableObject {
@@ -47,8 +50,9 @@ class GameModel: ObservableObject {
     @Published var showCompletionAlert: Bool = false
     @Published var currentPerformance: PerformanceRating = .keepTrying
     @Published var gameState: GameState = .notStarted
+    @Published var questionRecords: [QuestionRecord] = []
+    @Published var selectedQuestionIndex: Int? = nil
     private let questionsPerGroup = 8
-    private var questionRecords: [QuestionRecord] = []
 
     private var timer: Timer?
     private var startTime: Date?
@@ -71,25 +75,63 @@ class GameModel: ObservableObject {
 
     // 下一题
     func nextQuestion() {
-        // 记录当前题目
-        let record = QuestionRecord(time: elapsedTime, success: userFeedback == .success)
+        // 记录当前题目（放弃，算失败）
+        let record = QuestionRecord(
+            numbers: numbers,
+            time: elapsedTime,
+            success: false,
+            solutions: solutions
+        )
         questionRecords.append(record)
         totalGroupTime += elapsedTime
-        if userFeedback == .success {
-            correctCount += 1
-        }
 
         // 检查是否完成一组
         if currentQuestionIndex >= questionsPerGroup {
             // 评估成绩
             currentPerformance = evaluatePerformance()
 
-            // 显示完成弹窗
-            showCompletionAlert = true
+            // 显示总结页面
+            gameState = .summary
         } else {
             currentQuestionIndex += 1
             generateNewNumbers()
         }
+    }
+
+    // DONE - 成功完成
+    func markAsSuccess() {
+        // 记录当前题目（成功）
+        let record = QuestionRecord(
+            numbers: numbers,
+            time: elapsedTime,
+            success: true,
+            solutions: solutions
+        )
+        questionRecords.append(record)
+        totalGroupTime += elapsedTime
+        correctCount += 1
+
+        // 检查是否完成一组
+        if currentQuestionIndex >= questionsPerGroup {
+            // 评估成绩
+            currentPerformance = evaluatePerformance()
+
+            // 显示总结页面
+            gameState = .summary
+        } else {
+            currentQuestionIndex += 1
+            generateNewNumbers()
+        }
+    }
+
+    // 显示题目答案
+    func showQuestionAnswer(at index: Int) {
+        selectedQuestionIndex = index
+    }
+
+    // 关闭答案弹窗
+    func closeAnswerModal() {
+        selectedQuestionIndex = nil
     }
 
     // 评估成绩
@@ -117,6 +159,8 @@ class GameModel: ObservableObject {
         totalGroupTime = 0
         questionRecords = []
         showCompletionAlert = false
+        selectedQuestionIndex = nil
+        gameState = .playing
         generateNewNumbers()
     }
 

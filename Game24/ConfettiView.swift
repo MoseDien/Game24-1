@@ -1,4 +1,4 @@
-import SwiftUI
+    import SwiftUI
 
 struct ConfettiView: View {
     @State private var isAnimating = false
