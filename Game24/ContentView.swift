@@ -38,29 +38,88 @@ struct ContentView: View {
 
             // 答案显示区域
             if gameModel.showSolution {
-                VStack(spacing: 15) {
-                    if gameModel.hasSolution {
+                HStack(spacing: 20) {
+                    // 左侧：参考答案列表
+                    VStack(alignment: .leading, spacing: 12) {
                         Text("参考答案")
-                            .font(.headline)
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundColor(.secondary)
 
-                        Text(gameModel.solution)
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.green)
-                            .padding()
-                            .background(Color.green.opacity(0.1))
-                            .cornerRadius(12)
-                    } else {
-                        Text("无答案")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.red)
-                            .padding()
-                            .background(Color.red.opacity(0.1))
-                            .cornerRadius(12)
+                        if !gameModel.solutions.isEmpty {
+                            VStack(alignment: .leading, spacing: 8) {
+                                ForEach(Array(gameModel.solutions.enumerated()), id: \.offset) { index, solution in
+                                    HStack(spacing: 8) {
+                                        Text("\(index + 1).")
+                                            .font(.system(size: 14, weight: .medium))
+                                            .foregroundColor(.secondary)
+                                            .frame(width: 25, alignment: .trailing)
+
+                                        Text(solution)
+                                            .font(.system(size: 18, weight: .medium, design: .rounded))
+                                            .foregroundColor(.primary)
+                                            .lineLimit(nil)
+                                            .multilineTextAlignment(.leading)
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 10)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .fill(
+                                                LinearGradient(
+                                                    gradient: Gradient(colors: [
+                                                        Color.green.opacity(0.15),
+                                                        Color.green.opacity(0.08)
+                                                    ]),
+                                                    startPoint: .topLeading,
+                                                    endPoint: .bottomTrailing
+                                                )
+                                            )
+                                            .shadow(color: Color.green.opacity(0.2), radius: 2, x: 0, y: 1)
+                                    )
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .stroke(Color.green.opacity(0.3), lineWidth: 1)
+                                    )
+                                }
+                            }
+                        } else {
+                            Text("无答案")
+                                .font(.system(size: 18, weight: .medium))
+                                .foregroundColor(.red)
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 12)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(Color.red.opacity(0.1))
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .stroke(Color.red.opacity(0.3), lineWidth: 1)
+                                )
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    // 右侧：拇指按钮（垂直排列）
+                    VStack(spacing: 12) {
+                        ThumbButton(
+                            icon: "hand.thumbsup.fill",
+                            color: gameModel.userFeedback == .success ? Color.green : Color.gray.opacity(0.3),
+                            isSelected: gameModel.userFeedback == .success
+                        ) {
+                            gameModel.setFeedback(.success)
+                        }
+
+                        ThumbButton(
+                            icon: "hand.thumbsdown.fill",
+                            color: gameModel.userFeedback == .failed ? Color.red : Color.gray.opacity(0.3),
+                            isSelected: gameModel.userFeedback == .failed
+                        ) {
+                            gameModel.setFeedback(.failed)
+                        }
                     }
                 }
+                .padding(.horizontal, 20)
                 .padding(.bottom, 20)
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
@@ -128,6 +187,33 @@ struct NumberCard: View {
                 .font(.system(size: 36, weight: .bold))
                 .foregroundColor(.white)
         }
+    }
+}
+
+// 拇指按钮组件
+struct ThumbButton: View {
+    let icon: String
+    let color: Color
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 28))
+                .foregroundColor(isSelected ? .white : color)
+                .frame(width: 50, height: 50)
+                .background(
+                    Circle()
+                        .fill(color)
+                )
+                .overlay(
+                    Circle()
+                        .stroke(Color.white, lineWidth: 2)
+                )
+                .shadow(color: color.opacity(0.5), radius: isSelected ? 8 : 4, x: 0, y: 2)
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 }
 
