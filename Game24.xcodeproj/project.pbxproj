@@ -3,203 +3,259 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		61189E7C2EFD76D700553D52 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7A2EFD76D700553D52 /* LanguageManager.swift */; };
-		61189E7D2EFD76D700553D52 /* LanguageSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */; };
-		61189E7F2EFD76FC00553D52 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61189E7E2EFD76FC00553D52 /* L10n.swift */; };
-		61189E832EFD782A00553D52 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 61189E812EFD782A00553D52 /* Localizable.strings */; };
-		61189E872EFD783300553D52 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 61189E852EFD783300553D52 /* Localizable.strings */; };
-		A1000001001000001000001 /* Game24App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002001000001000002 /* Game24App.swift */; };
-		A1000003001000001000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000004001000001000004 /* ContentView.swift */; };
-		A1000005001000001000005 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000006001000001000006 /* GameModel.swift */; };
-		A100001A001000000100001A /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B001000000100001B /* ConfettiView.swift */; };
-		A100001C001000000100001C /* CompletionAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D001000000100001D /* CompletionAlertView.swift */; };
-		A100001E001000000100001E /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F001000000100001F /* StartView.swift */; };
-		A1000020001000001000020 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000021001000001000021 /* SummaryView.swift */; };
+		0223E549696A3E25826FF9D1 /* QuestionSummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0EEFE873047AAF5F1E012B /* QuestionSummaryCard.swift */; };
+		197136E2214E71D19344D1F7 /* ProgressHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899E43D980D1220A8AEABACC /* ProgressHeader.swift */; };
+		23EE059E12F4E7C462CFEC2A /* AnswerModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E08FF1F024794068DB5F39 /* AnswerModal.swift */; };
+		3144A254D6E88E7BCED252E0 /* Game24App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEEEE2A60F6C46D51744062 /* Game24App.swift */; };
+		3B31D7994E3A988862C22E94 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F837C561F04D8EDC5A3086A5 /* GameModel.swift */; };
+		43FCA736CF03DF3D2F64B545 /* TimerDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B7403C3CE6FA8AFA0D1728 /* TimerDisplay.swift */; };
+		4C2FA343399DB3BE851AA9CC /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCC40A078F326F648B64B0E /* ConfettiView.swift */; };
+		4EC081D546FA5D7C0823ABF3 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08B34F05105AC9327654FCAE /* StartView.swift */; };
+		50664A48BF288DC0D24A2583 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FD3D2DAE387B465586132DE6 /* Localizable.strings */; };
+		5E4097672454D9A872AF0949 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD5F49FDFC7CB2FCE8311C4 /* SummaryView.swift */; };
+		64C1DCB5E18F4D4A0921D482 /* HintBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD8100DFF7699E9FF302744 /* HintBox.swift */; };
+		6F3C63B4576A192669DF6348 /* StatItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851CC38AE87845232DE1EC64 /* StatItem.swift */; };
+		737EA74E4FA024AAEF8A7B8E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBDF0FD20BC5F1AEE2EB0FC /* ContentView.swift */; };
+		8A111653B9C71A28119658B6 /* NumberSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBB5DA117DD5B7DE86D2395 /* NumberSolver.swift */; };
+		9000507006B30001312FBF5C /* GameControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF09E96FCD6449A2BDF9C3AB /* GameControls.swift */; };
+		9195D72C037724C0E965AC7A /* AppIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EFCA7CE63A93C09F42738CD /* AppIcon.swift */; };
+		92E97E288647F47B13D8B99A /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B7012611A446246AA52C23 /* LanguageManager.swift */; };
+		C03733CEBDB40128F6F560FF /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85B3AEFAA10462D30A49AA3 /* GameModels.swift */; };
+		C1E6A2E47CF61EBBC34B68A3 /* StartButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4796391BF28B39B95647CA /* StartButton.swift */; };
+		D097A5F8AA88E87EC8B0FA7A /* LanguageSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3AA0E0BA64B78AFC8A3967 /* LanguageSelectorView.swift */; };
+		DDE2D129608D5F6355B7BB18 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 182FDD837FD199F4F279900C /* L10n.swift */; };
+		E2DA56C0F956BFB39FB52850 /* NumberCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 047A11A8F131613F284EAF43 /* NumberCard.swift */; };
+		EF7D5FBD66C7B37C559C7FAD /* InfoRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B904E279B6808D5C986F0CEC /* InfoRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		61189E7A2EFD76D700553D52 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
-		61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelectorView.swift; sourceTree = "<group>"; };
-		61189E7E2EFD76FC00553D52 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
-		61189E802EFD782A00553D52 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = Localizable.strings; sourceTree = "<group>"; };
-		61189E842EFD783300553D52 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localizable.strings; sourceTree = "<group>"; };
-		A1000002001000001000002 /* Game24App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game24App.swift; sourceTree = "<group>"; };
-		A1000004001000001000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A1000006001000001000006 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
-		A1000007001000001000007 /* Game24.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Game24.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1000008001000001000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A100001B001000000100001B /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
-		A100001D001000000100001D /* CompletionAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionAlertView.swift; sourceTree = "<group>"; };
-		A100001F001000000100001F /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
-		A1000021001000001000021 /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
+		047A11A8F131613F284EAF43 /* NumberCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberCard.swift; sourceTree = "<group>"; };
+		08B34F05105AC9327654FCAE /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
+		182FDD837FD199F4F279900C /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		1A88B932DB2413FF3F9B5632 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1EFCA7CE63A93C09F42738CD /* AppIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcon.swift; sourceTree = "<group>"; };
+		20B7012611A446246AA52C23 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		3CBDF0FD20BC5F1AEE2EB0FC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4DCC40A078F326F648B64B0E /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		6FD5F49FDFC7CB2FCE8311C4 /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
+		851CC38AE87845232DE1EC64 /* StatItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatItem.swift; sourceTree = "<group>"; };
+		899E43D980D1220A8AEABACC /* ProgressHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressHeader.swift; sourceTree = "<group>"; };
+		8FEEEE2A60F6C46D51744062 /* Game24App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game24App.swift; sourceTree = "<group>"; };
+		91D8F919E12AC60DFE11FDA8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A2A56F76AE627259DC4F7303 /* Game24.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Game24.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD4796391BF28B39B95647CA /* StartButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartButton.swift; sourceTree = "<group>"; };
+		B904E279B6808D5C986F0CEC /* InfoRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoRow.swift; sourceTree = "<group>"; };
+		BB3AA0E0BA64B78AFC8A3967 /* LanguageSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelectorView.swift; sourceTree = "<group>"; };
+		BDD8100DFF7699E9FF302744 /* HintBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HintBox.swift; sourceTree = "<group>"; };
+		BEBB5DA117DD5B7DE86D2395 /* NumberSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberSolver.swift; sourceTree = "<group>"; };
+		CA3081EE88B51068D2AB6251 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D9B7403C3CE6FA8AFA0D1728 /* TimerDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerDisplay.swift; sourceTree = "<group>"; };
+		DA0EEFE873047AAF5F1E012B /* QuestionSummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionSummaryCard.swift; sourceTree = "<group>"; };
+		F837C561F04D8EDC5A3086A5 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
+		F85B3AEFAA10462D30A49AA3 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
+		F9E08FF1F024794068DB5F39 /* AnswerModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerModal.swift; sourceTree = "<group>"; };
+		FF09E96FCD6449A2BDF9C3AB /* GameControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameControls.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		A1000009001000001000009 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
 /* Begin PBXGroup section */
-		61189E822EFD782A00553D52 /* zh-Hans.lproj */ = {
+		0AEBDE6B4BD4A8BA4BD5C29C /* Summary */ = {
 			isa = PBXGroup;
 			children = (
-				61189E812EFD782A00553D52 /* Localizable.strings */,
+				F9E08FF1F024794068DB5F39 /* AnswerModal.swift */,
+				DA0EEFE873047AAF5F1E012B /* QuestionSummaryCard.swift */,
+				851CC38AE87845232DE1EC64 /* StatItem.swift */,
+				6FD5F49FDFC7CB2FCE8311C4 /* SummaryView.swift */,
 			);
-			path = "zh-Hans.lproj";
+			path = Summary;
 			sourceTree = "<group>";
 		};
-		61189E862EFD783300553D52 /* en.lproj */ = {
+		0C630426DC5B819573F0259C = {
 			isa = PBXGroup;
 			children = (
-				61189E852EFD783300553D52 /* Localizable.strings */,
-			);
-			path = en.lproj;
-			sourceTree = "<group>";
-		};
-		A100000A001000000100000A = {
-			isa = PBXGroup;
-			children = (
-				A100000B001000000100000B /* Game24 */,
-				A100000C001000000100000C /* Products */,
+				612B7C7225A1CF2BD1283634 /* Game24 */,
+				581B33E8D0ADF6D2CA882037 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		A100000B001000000100000B /* Game24 */ = {
+		0F0DC51588F7C8B994C84661 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				A1000002001000001000002 /* Game24App.swift */,
-				A1000004001000001000004 /* ContentView.swift */,
-				A1000006001000001000006 /* GameModel.swift */,
-				A100001B001000000100001B /* ConfettiView.swift */,
-				61189E7A2EFD76D700553D52 /* LanguageManager.swift */,
-				61189E7B2EFD76D700553D52 /* LanguageSelectorView.swift */,
-				A100001D001000000100001D /* CompletionAlertView.swift */,
-				61189E822EFD782A00553D52 /* zh-Hans.lproj */,
-				61189E862EFD783300553D52 /* en.lproj */,
-				61189E7E2EFD76FC00553D52 /* L10n.swift */,
-				A100001F001000000100001F /* StartView.swift */,
-				A1000021001000001000021 /* SummaryView.swift */,
-				A1000008001000001000008 /* Info.plist */,
+				F85B3AEFAA10462D30A49AA3 /* GameModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		581B33E8D0ADF6D2CA882037 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2A56F76AE627259DC4F7303 /* Game24.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		612B7C7225A1CF2BD1283634 /* Game24 */ = {
+			isa = PBXGroup;
+			children = (
+				4DCC40A078F326F648B64B0E /* ConfettiView.swift */,
+				8FEEEE2A60F6C46D51744062 /* Game24App.swift */,
+				F837C561F04D8EDC5A3086A5 /* GameModel.swift */,
+				1A88B932DB2413FF3F9B5632 /* Info.plist */,
+				182FDD837FD199F4F279900C /* L10n.swift */,
+				20B7012611A446246AA52C23 /* LanguageManager.swift */,
+				BB3AA0E0BA64B78AFC8A3967 /* LanguageSelectorView.swift */,
+				FD3D2DAE387B465586132DE6 /* Localizable.strings */,
+				0F0DC51588F7C8B994C84661 /* Models */,
+				EB5B96DE0826C9AA81ACC33A /* Solver */,
+				C2AF253B8145246422EDD655 /* Views */,
 			);
 			path = Game24;
 			sourceTree = "<group>";
 		};
-		A100000C001000000100000C /* Products */ = {
+		91E9E220AA0FB6979FFEE681 /* Game */ = {
 			isa = PBXGroup;
 			children = (
-				A1000007001000001000007 /* Game24.app */,
+				3CBDF0FD20BC5F1AEE2EB0FC /* ContentView.swift */,
+				FF09E96FCD6449A2BDF9C3AB /* GameControls.swift */,
+				047A11A8F131613F284EAF43 /* NumberCard.swift */,
+				899E43D980D1220A8AEABACC /* ProgressHeader.swift */,
+				D9B7403C3CE6FA8AFA0D1728 /* TimerDisplay.swift */,
 			);
-			name = Products;
+			path = Game;
+			sourceTree = "<group>";
+		};
+		C2AF253B8145246422EDD655 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				91E9E220AA0FB6979FFEE681 /* Game */,
+				DB760C5234092F161833BACB /* Start */,
+				0AEBDE6B4BD4A8BA4BD5C29C /* Summary */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DB760C5234092F161833BACB /* Start */ = {
+			isa = PBXGroup;
+			children = (
+				1EFCA7CE63A93C09F42738CD /* AppIcon.swift */,
+				BDD8100DFF7699E9FF302744 /* HintBox.swift */,
+				B904E279B6808D5C986F0CEC /* InfoRow.swift */,
+				AD4796391BF28B39B95647CA /* StartButton.swift */,
+				08B34F05105AC9327654FCAE /* StartView.swift */,
+			);
+			path = Start;
+			sourceTree = "<group>";
+		};
+		EB5B96DE0826C9AA81ACC33A /* Solver */ = {
+			isa = PBXGroup;
+			children = (
+				BEBB5DA117DD5B7DE86D2395 /* NumberSolver.swift */,
+			);
+			path = Solver;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A100000D001000000100000D /* Game24 */ = {
+		8F4252B2D7F7AFBB516E457E /* Game24 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A100000E001000000100000E /* Build configuration list for PBXNativeTarget "Game24" */;
+			buildConfigurationList = DBA021B1DE5DBFA21A642C7F /* Build configuration list for PBXNativeTarget "Game24" */;
 			buildPhases = (
-				A1000010001000001000010 /* Sources */,
-				A1000009001000001000009 /* Frameworks */,
-				A1000011001000001000011 /* Resources */,
+				5E96F268E5F01543A54DDF67 /* Sources */,
+				9D93D3BC9D715868CA35E8E9 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = Game24;
+			packageProductDependencies = (
+			);
 			productName = Game24;
-			productReference = A1000007001000001000007 /* Game24.app */;
+			productReference = A2A56F76AE627259DC4F7303 /* Game24.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A1000012001000001000012 /* Project object */ = {
+		9BF7F55266995B1D429A7ACF /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-					A100000D001000000100000D = {
-						CreatedOnToolsVersion = 15.0;
-					};
-				};
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 			};
-			buildConfigurationList = A1000013001000001000013 /* Build configuration list for PBXProject "Game24" */;
+			buildConfigurationList = EE5E7E3100629E2C88E0DBB8 /* Build configuration list for PBXProject "Game24" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 				"zh-Hans",
 			);
-			mainGroup = A100000A001000000100000A;
-			productRefGroup = A100000C001000000100000C /* Products */;
+			mainGroup = 0C630426DC5B819573F0259C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A100000D001000000100000D /* Game24 */,
+				8F4252B2D7F7AFBB516E457E /* Game24 */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A1000011001000001000011 /* Resources */ = {
+		9D93D3BC9D715868CA35E8E9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				61189E832EFD782A00553D52 /* Localizable.strings in Resources */,
-				61189E872EFD783300553D52 /* Localizable.strings in Resources */,
+				50664A48BF288DC0D24A2583 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A1000010001000001000010 /* Sources */ = {
+		5E96F268E5F01543A54DDF67 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1000001001000001000001 /* Game24App.swift in Sources */,
-				A1000003001000001000003 /* ContentView.swift in Sources */,
-				A1000005001000001000005 /* GameModel.swift in Sources */,
-				A100001A001000000100001A /* ConfettiView.swift in Sources */,
-				61189E7F2EFD76FC00553D52 /* L10n.swift in Sources */,
-				61189E7C2EFD76D700553D52 /* LanguageManager.swift in Sources */,
-				61189E7D2EFD76D700553D52 /* LanguageSelectorView.swift in Sources */,
-				A100001C001000000100001C /* CompletionAlertView.swift in Sources */,
-				A100001E001000000100001E /* StartView.swift in Sources */,
-				A1000020001000001000020 /* SummaryView.swift in Sources */,
+				23EE059E12F4E7C462CFEC2A /* AnswerModal.swift in Sources */,
+				9195D72C037724C0E965AC7A /* AppIcon.swift in Sources */,
+				4C2FA343399DB3BE851AA9CC /* ConfettiView.swift in Sources */,
+				737EA74E4FA024AAEF8A7B8E /* ContentView.swift in Sources */,
+				3144A254D6E88E7BCED252E0 /* Game24App.swift in Sources */,
+				9000507006B30001312FBF5C /* GameControls.swift in Sources */,
+				3B31D7994E3A988862C22E94 /* GameModel.swift in Sources */,
+				C03733CEBDB40128F6F560FF /* GameModels.swift in Sources */,
+				64C1DCB5E18F4D4A0921D482 /* HintBox.swift in Sources */,
+				EF7D5FBD66C7B37C559C7FAD /* InfoRow.swift in Sources */,
+				DDE2D129608D5F6355B7BB18 /* L10n.swift in Sources */,
+				92E97E288647F47B13D8B99A /* LanguageManager.swift in Sources */,
+				D097A5F8AA88E87EC8B0FA7A /* LanguageSelectorView.swift in Sources */,
+				E2DA56C0F956BFB39FB52850 /* NumberCard.swift in Sources */,
+				8A111653B9C71A28119658B6 /* NumberSolver.swift in Sources */,
+				197136E2214E71D19344D1F7 /* ProgressHeader.swift in Sources */,
+				0223E549696A3E25826FF9D1 /* QuestionSummaryCard.swift in Sources */,
+				C1E6A2E47CF61EBBC34B68A3 /* StartButton.swift in Sources */,
+				4EC081D546FA5D7C0823ABF3 /* StartView.swift in Sources */,
+				6F3C63B4576A192669DF6348 /* StatItem.swift in Sources */,
+				5E4097672454D9A872AF0949 /* SummaryView.swift in Sources */,
+				43FCA736CF03DF3D2F64B545 /* TimerDisplay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		61189E812EFD782A00553D52 /* Localizable.strings */ = {
+		FD3D2DAE387B465586132DE6 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
-				61189E802EFD782A00553D52 /* zh-Hans */,
-			);
-			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-		61189E852EFD783300553D52 /* Localizable.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				61189E842EFD783300553D52 /* en */,
+				91D8F919E12AC60DFE11FDA8 /* en */,
+				CA3081EE88B51068D2AB6251 /* zh-Hans */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -207,14 +263,14 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		A1000014001000001000014 /* Debug */ = {
+		37689CA9982C48B327D08549 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -244,14 +300,13 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -260,24 +315,46 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		A1000015001000001000015 /* Release */ = {
+		B99CF5F453B74EF050E07DDF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Game24/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.Game24;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C82634126FD045D55E681F77 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -307,8 +384,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -317,71 +393,33 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
-		A1000016001000001000016 /* Debug */ = {
+		FDD8F1D3FB67778654725A31 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Game24/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.Game24;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		A1000017001000001000017 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = "";
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Game24/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.Game24;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.Game24;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -389,25 +427,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A100000E001000000100000E /* Build configuration list for PBXNativeTarget "Game24" */ = {
+		DBA021B1DE5DBFA21A642C7F /* Build configuration list for PBXNativeTarget "Game24" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A1000016001000001000016 /* Debug */,
-				A1000017001000001000017 /* Release */,
+				B99CF5F453B74EF050E07DDF /* Debug */,
+				FDD8F1D3FB67778654725A31 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		A1000013001000001000013 /* Build configuration list for PBXProject "Game24" */ = {
+		EE5E7E3100629E2C88E0DBB8 /* Build configuration list for PBXProject "Game24" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A1000014001000001000014 /* Debug */,
-				A1000015001000001000015 /* Release */,
+				37689CA9982C48B327D08549 /* Debug */,
+				C82634126FD045D55E681F77 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = A1000012001000001000012 /* Project object */;
+	rootObject = 9BF7F55266995B1D429A7ACF /* Project object */;
 }

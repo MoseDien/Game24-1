@@ -53,9 +53,3 @@ class LanguageManager: ObservableObject {
     }
 }
 
-//// MARK: - Localization Extension with LanguageManager
-//extension String {
-//    var localized: String {
-//        return LanguageManager.shared.string(forKey: self)
-//    }
-//}
