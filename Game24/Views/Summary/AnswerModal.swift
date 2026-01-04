@@ -85,11 +85,15 @@ struct AnswerModal: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundColor(.secondary)
 
-            ForEach(Array(record.solutions.enumerated()), id: \.offset) { index, solution in
+            ForEach(Array(uniqueSolutions.enumerated()), id: \.offset) { index, solution in
                 solutionRow(index: index, solution: solution)
             }
         }
         .padding(.horizontal, 10)
+    }
+
+    private var uniqueSolutions: [String] {
+        Array(Set(record.solutions)).sorted()
     }
 
     private func solutionRow(index: Int, solution: String) -> some View {

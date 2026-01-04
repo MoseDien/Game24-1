@@ -7,8 +7,8 @@ struct QuestionSummaryCard: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 20) {
-                // 题号
+            HStack(spacing: 0) {
+                // 题号（用颜色表示对错）
                 Text("\(index)")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(.white)
@@ -23,11 +23,9 @@ struct QuestionSummaryCard: View {
 
                 Spacer()
 
-                // 状态和时间
-                statusAndTimeView
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
+                // 时间（右下角）
+                Text(formatTime(record.time))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.secondary)
             }
             .padding(20)
@@ -37,35 +35,17 @@ struct QuestionSummaryCard: View {
     }
 
     private var numbersView: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 16) {
             ForEach(record.numbers, id: \.self) { number in
                 Text("\(number)")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundColor(.primary)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 45, height: 45)
                     .background(
                         Circle()
                             .fill(Color(.systemGray6))
                     )
             }
-        }
-    }
-
-    private var statusAndTimeView: some View {
-        VStack(alignment: .trailing, spacing: 5) {
-            HStack(spacing: 6) {
-                Image(systemName: record.success ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    .font(.system(size: 16))
-                    .foregroundColor(record.success ? .green : .red)
-
-                Text(record.success ? L10n.success : L10n.giveUp)
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundColor(record.success ? .green : .red)
-            }
-
-            Text(formatTime(record.time))
-                .font(.system(size: 14, weight: .medium))
-                .foregroundColor(.secondary)
         }
     }
 
@@ -85,3 +65,4 @@ struct QuestionSummaryCard: View {
         return seconds < 60 ? "\(seconds).\(milliseconds)s" : String(format: "%d:%02d.%02d", seconds / 60, seconds % 60, milliseconds)
     }
 }
+

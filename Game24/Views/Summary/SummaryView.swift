@@ -148,16 +148,7 @@ struct SummaryView: View {
     }
 
     private var confettiIntensity: Int {
-        switch gameModel.correctCount {
-        case 6:
-            return 30
-        case 7:
-            return 50
-        case 8:
-            return 80
-        default:
-            return 0
-        }
+        gameModel.correctCount * gameModel.correctCount * 100
     }
 }
 

@@ -2,68 +2,29 @@ import SwiftUI
 
 struct StartView: View {
     let onStart: () -> Void
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
-        if horizontalSizeClass == .regular {
-            horizontalLayout
-        } else {
-            verticalLayout
-        }
-    }
+        VStack(spacing: 20) {
+            // 顶部：图标和标题
+            VStack(spacing: 20) {
+                AppIcon()
+                appTitle
+            }
+            .padding(.top, 40)
 
-    // MARK: - Vertical Layout (Portrait)
-    private var verticalLayout: some View {
-        ScrollView {
-            VStack(spacing: 30) {
-                VStack(spacing: 30) {
-                    AppIcon()
-                    appTitle
-                }
-                .padding(.top, 60)
-
-                VStack(spacing: 25) {
+            // 中间：游戏信息
+            ScrollView {
+                VStack(spacing: 20) {
                     infoRows
                     HintBox()
                 }
                 .padding(.horizontal, 30)
-
-                StartButton(action: onStart)
-                    .padding(.bottom, 60)
             }
-        }
-        .background(Color(.systemGroupedBackground))
-    }
 
-    // MARK: - Horizontal Layout (Landscape)
-    private var horizontalLayout: some View {
-        GeometryReader { geometry in
-            HStack(spacing: 30) {
-                // 左边：主要内容
-                VStack(spacing: 20) {
-                    VStack(spacing: 20) {
-                        AppIcon()
-                            .scaleEffect(0.8)
-                        appTitle
-                    }
-
-                    VStack(spacing: 15) {
-                        infoRows
-                        HintBox()
-                    }
-                    .padding(.horizontal, 20)
-                }
-                .frame(maxWidth: .infinity)
-
-                // 右边：开始按钮
-                VStack {
-                    StartButton(action: onStart)
-                }
-                .frame(width: geometry.size.width * 0.4)
-                .frame(maxHeight: .infinity)
-            }
-            .padding(.horizontal, 40)
-            .padding(.vertical, 20)
+            // 底部：开始按钮
+            StartButton(action: onStart)
+                .padding(.horizontal, 40)
+                .padding(.bottom, 40)
         }
         .background(Color(.systemGroupedBackground))
     }
@@ -104,6 +65,7 @@ struct StartView: View {
         .padding(.vertical, 20)
     }
 }
+
 
 #Preview {
     StartView {
